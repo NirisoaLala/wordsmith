@@ -1,14 +1,17 @@
 services:
   db:
-    build: db 
+    # build: db 
+    image: nirisoalala/wordsmith:db
 
   words:
-    build: words
+    # build: words
+    image: nirisoalala/wordsmith:words
     depends_on:
       - db
 
   web:
-    build: web
+    # build: web
+    image: nirisoalala/wordsmith:web
     ports:
       - 8080:80
 
