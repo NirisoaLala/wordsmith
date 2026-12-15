@@ -23,5 +23,5 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./db
-          tags: sevrius/wordsmith:db
+          tags: nirisoalala/wordsmith:db
           push: true
