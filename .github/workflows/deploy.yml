@@ -1,11 +1,26 @@
 name: Stage
 
-on: [push]
+on: 
+  pull_request:
+    types:
+      - labeled
 
 jobs: 
-  build-and-push-db:
+  build-and-push:
     runs-on: ubuntu-latest
-
+    strategy:
+      matrix:
+        service:
+          - name: db
+            context: ./db
+            tag: "nirisoalala/wordsmith:db"
+          - name: web
+            context: ./web
+            tag: "nirisoalala/wordsmith:web"
+          - name: words
+            context: ./words
+            tag: "nirisoalala/wordsmith:words"
+    
     steps:
       - name: Checkout repository
         uses:  actions/checkout@v2
@@ -19,9 +34,9 @@ jobs:
       - name: Set up Docker BuildX
         uses: docker/setup-buildx-action@v1
 
-      - name: Build and push
+      - name: Build and push ${{matrix.service.name}}
         uses: docker/build-push-action@v6
         with:
-          context: ./db
-          tags: nirisoalala/wordsmith:db
+          context: ${{matrix.service.context}}
+          tags: ${{matrix.service.tag}}
           push: true
